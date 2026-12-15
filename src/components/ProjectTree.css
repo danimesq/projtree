@@ -1,0 +1,54 @@
+.project-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  margin: 2px 7px 2px 0;
+  padding: 0 9px 0 3px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #e9e7f1;
+  cursor: default;
+}
+.project-row:hover { background: #202333; }
+.project-row.is-selected { border-color: #66558f; background: #29243a; }
+.tree-toggle {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #aaa0ca;
+  font-size: 17px;
+  cursor: pointer;
+}
+.tree-toggle:disabled { cursor: default; }
+.tree-toggle:not(:disabled):hover { background: #343047; color: white; }
+.leaf-dot { width: 5px; height: 5px; border-radius: 50%; background: #55596d; }
+.kind-icon { flex: 0 0 23px; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 7px; font-size: 13px; }
+.kind-ecosystem { color: #c3a9ff; background: #3a2e50; }
+.kind-project { color: #91d8c2; background: #203b38; }
+.kind-product { color: #f2c58c; background: #423323; }
+.kind-technology { color: #9dc8ff; background: #26374c; }
+.kind-token { color: #f1a9c8; background: #452a3a; }
+.project-row-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.project-name { overflow: hidden; color: #e8e6f0; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.project-description { overflow: hidden; color: #85899f; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.kind-badge { flex: 0 0 auto; padding: 4px 7px; border: 1px solid transparent; border-radius: 999px; font-size: 9px; white-space: nowrap; }
+.badge-ecosystem { border-color: #51416e; color: #c8b5f4; background: #2b2439; }
+.badge-project { border-color: #345a52; color: #9bd7c5; background: #1c302d; }
+.badge-product { border-color: #655039; color: #e5c18f; background: #33291f; }
+.badge-technology { border-color: #3d5572; color: #a9caff; background: #202c3b; }
+.badge-token { border-color: #69405a; color: #edb4d0; background: #352230; }
+.external-link { flex: 0 0 23px; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 6px; color: #a99acb; text-decoration: none; font-size: 15px; }
+.external-link:hover { color: white; background: #39334c; }
+@media (max-width: 520px) {
+  .project-row { gap: 6px; padding-right: 5px; }
+  .project-name { font-size: 11px; }
+  .kind-badge { padding: 3px 5px; font-size: 8px; }
+  .kind-icon { flex-basis: 20px; width: 20px; height: 20px; }
+}
