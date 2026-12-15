@@ -22,6 +22,7 @@ export const entities: Record<string, ProjectEntity> = {
   "plasmium-l2": { entityId: "plasmium-l2", name: "Plasmium L2", kind: "project" },
   "ploney": { entityId: "ploney", name: "Ploney", kind: "ecosystem" },
   "plasmmer-dev": { entityId: "plasmmer-dev", name: "Plasmmer Dev", kind: "ecosystem" },
+  "plasmmer-accounts": { entityId: "plasmmer-accounts", name: "Plasmmer Accounts", kind: "product" },
   "plasmmer-software": { entityId: "plasmmer-software", name: "Plasmmer Software", kind: "ecosystem" },
   "peepr": { entityId: "peepr", name: "Peepr", kind: "project" },
   "frienzy": { entityId: "frienzy", name: "Frienzy", kind: "project" },
@@ -177,6 +178,7 @@ export const projectTree: ProjectNode[] = [
                   { id: "node-web3-updater", entityId: "web3-updater" },
                 ],
               },
+              { id: "node-plasmmer-accounts", entityId: "plasmmer-accounts" },
               {
                 id: "branch-plasmmer-software",
                 entityId: "plasmmer-software",
