@@ -23,6 +23,8 @@ function countPlacements(nodes: typeof projectTree): number {
 export default function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [kindFilter, setKindFilter] = useState<ProjectKind | "all">("all");
+  const [expandSignal, setExpandSignal] = useState(0);
+  const [collapseSignal, setCollapseSignal] = useState(0);
   const [treeSize, setTreeSize] = useState({ width: 900, height: 620 });
   const canvasRef = useRef<HTMLDivElement>(null);
 
@@ -76,10 +78,10 @@ export default function App() {
             <h2>Árvore de projetos</h2>
           </div>
           <div className="tree-actions">
-            <button type="button" onClick={() => window.dispatchEvent(new Event("projtree:expand"))}>
+            <button type="button" onClick={() => setExpandSignal((value) => value + 1)}>
               Expandir tudo
             </button>
-            <button type="button" onClick={() => window.dispatchEvent(new Event("projtree:collapse"))}>
+            <button type="button" onClick={() => setCollapseSignal((value) => value + 1)}>
               Recolher tudo
             </button>
           </div>
@@ -127,6 +129,8 @@ export default function App() {
               kindFilter={kindFilter}
               width={treeSize.width}
               height={treeSize.height}
+              expandSignal={expandSignal}
+              collapseSignal={collapseSignal}
             />
           </div>
         </div>
