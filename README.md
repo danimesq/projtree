@@ -18,7 +18,7 @@ ProjTree presents projects, products, technologies, tokens and sub-projects as a
 
 ## Requirements
 
-- Node.js 20 or newer (recommended).
+- Node.js 22.12 or newer (recommended by the current React Arborist release).
 - npm.
 
 ## Development
