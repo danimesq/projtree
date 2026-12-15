@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Tree, type NodeRendererProps, type TreeApi } from "react-arborist";
 import type { ProjectEntity, ProjectKind, ProjectNode } from "../types";
+import {
+  filterByKind,
+  matchesProjectSearch,
+  materializeTree,
+  type ArboristProject,
+} from "../data/tree";
 import "./ProjectTree.css";
-
-interface ArboristProject extends ProjectEntity {
-  id: string;
-  children?: ArboristProject[];
-}
 
 interface ProjectTreeProps {
   placements: ProjectNode[];
@@ -26,44 +27,6 @@ const kindLabels: Record<ProjectKind, string> = {
   technology: "Tecnologia",
   token: "Token",
 };
-
-function materializeTree(
-  placements: ProjectNode[],
-  registry: Record<string, ProjectEntity>,
-): ArboristProject[] {
-  return placements.map((placement) => {
-    const entity = registry[placement.entityId];
-    if (!entity) {
-      throw new Error(`Unknown project entity: ${placement.entityId}`);
-    }
-
-    return {
-      ...entity,
-      id: placement.id,
-      children: placement.children
-        ? materializeTree(placement.children, registry)
-        : undefined,
-    };
-  });
-}
-
-/** Keep matching categories and all their ancestors in the visible tree. */
-function filterByKind(
-  nodes: ArboristProject[],
-  kind: ProjectKind | "all",
-): ArboristProject[] {
-  if (kind === "all") return nodes;
-
-  return nodes.flatMap((node) => {
-    const children = node.children ? filterByKind(node.children, kind) : [];
-    if (node.kind !== kind && children.length === 0) return [];
-
-    return [{
-      ...node,
-      children: children.length > 0 ? children : undefined,
-    }];
-  });
-}
 
 function ProjectNodeRow({ node, style, dragHandle }: NodeRendererProps<ArboristProject>) {
   const project = node.data;
@@ -165,9 +128,7 @@ export function ProjectTree({
         overscanCount={8}
         openByDefault={false}
         searchTerm={searchTerm}
-        searchMatch={(node, term) =>
-          node.data.name.toLocaleLowerCase().includes(term.toLocaleLowerCase())
-        }
+        searchMatch={(node, term) => matchesProjectSearch(node.data.name, term)}
         disableDrag
         disableDrop
         disableEdit
