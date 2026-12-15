@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Tree, type NodeRendererProps, type TreeApi } from "react-arborist";
 import type { ProjectEntity, ProjectKind, ProjectNode } from "../types";
 import "./ProjectTree.css";
@@ -15,6 +15,8 @@ interface ProjectTreeProps {
   kindFilter: ProjectKind | "all";
   height: number;
   width: number;
+  expandSignal: number;
+  collapseSignal: number;
 }
 
 const kindLabels: Record<ProjectKind, string> = {
@@ -124,8 +126,18 @@ export function ProjectTree({
   kindFilter,
   height,
   width,
+  expandSignal,
+  collapseSignal,
 }: ProjectTreeProps) {
   const treeRef = useRef<TreeApi<ArboristProject> | null>(null);
+
+  useEffect(() => {
+    if (expandSignal > 0) treeRef.current?.openAll();
+  }, [expandSignal]);
+
+  useEffect(() => {
+    if (collapseSignal > 0) treeRef.current?.closeAll();
+  }, [collapseSignal]);
 
   const treeData = useMemo(
     () => filterByKind(materializeTree(placements, entities), kindFilter),
