@@ -54,7 +54,7 @@ Status key: **Done** = implemented in the repository; **Planned** = not implemen
 - [x] Add npm development and production scripts.
 - [x] Add typecheck and production build commands.
 - [x] Document local development and data editing.
-- [ ] Add automated tests for the data model and tree filtering.
+- [x] Add automated tests for entity references, placement IDs, shared entities, category filtering and search matching.
 - [x] Add GitHub Actions CI for typecheck and production build.
 - [ ] Configure and verify production hosting.
 - [ ] Add screenshots and a public demo link.
