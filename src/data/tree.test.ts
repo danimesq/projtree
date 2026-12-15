@@ -55,7 +55,8 @@ describe("project tree transforms", () => {
 
     expect(visible.some((node) => node.name === "PLAS gastoken")).toBe(true);
     expect(visible.some((node) => node.name === "Plasmmer")).toBe(true);
-    expect(visible.some((node) => node.name === "Pannet")).toBe(false);
+    expect(visible.some((node) => node.name === "Pannet")).toBe(true);
+    expect(visible.some((node) => node.name === "Frienzy")).toBe(false);
   });
 
   it("returns the original tree for the all-categories filter", () => {
