@@ -37,7 +37,7 @@ Status key: **Done** = implemented in the repository; **Planned** = not implemen
 - [x] Support optional descriptions.
 - [x] Support optional external links.
 - [x] Add optional image and tag fields to the entity model.
-- [ ] Render project images and richer custom content.
+- [x] Render optional project images and tags in tree rows.
 - [ ] Add status badges (active, paused, archived, experimental).
 - [ ] Add project-specific colors and visual identities.
 
