@@ -52,3 +52,7 @@
   .kind-badge { padding: 3px 5px; font-size: 8px; }
   .kind-icon { flex-basis: 20px; width: 20px; height: 20px; }
 }
+
+.project-image { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid #414459; }
+.project-tags { display: flex; gap: 4px; overflow: hidden; }
+.project-tags span { padding: 1px 5px; border-radius: 4px; background: #282a3a; color: #9ea1b7; font-size: 8px; white-space: nowrap; }
