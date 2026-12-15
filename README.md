@@ -14,7 +14,7 @@ ProjTree presents projects, products, technologies, tokens and sub-projects as a
 - Canonical entity registry separated from the tree and UI components.
 - Shared entities can appear in multiple branches. For example, **PLAS gastoken** is one canonical entity referenced from both PLA token and Plasmium L2.
 - Responsive layout for desktop and mobile.
-- TypeScript strict mode and Vite production build.
+- TypeScript strict mode, data-model tests and Vite production build.
 
 ## Requirements
 
@@ -30,10 +30,19 @@ npm run dev
 
 Vite prints the local development URL in the terminal.
 
+## Tests
+
+Run the unit tests for entity references, placement IDs, shared entities, category filtering and name matching:
+
+\`\`\`bash
+npm test
+\`\`\`
+
 ## Production build
 
 ```bash
 npm run typecheck
+npm test
 npm run build
 npm run preview
 ```
