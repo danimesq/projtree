@@ -89,6 +89,10 @@ function ProjectNodeRow({ node, style, dragHandle }: NodeRendererProps<ArboristP
         {hasChildren ? (node.isOpen ? "▾" : "▸") : <span className="leaf-dot" />}
       </button>
 
+      {project.image ? (
+        <img className="project-image" src={project.image} alt="" loading="lazy" />
+      ) : null}
+
       <span className={`kind-icon kind-${project.kind}`} aria-hidden="true">
         {project.kind === "ecosystem" ? "✳" :
           project.kind === "token" ? "◈" :
@@ -99,6 +103,11 @@ function ProjectNodeRow({ node, style, dragHandle }: NodeRendererProps<ArboristP
       <div className="project-row-copy">
         <span className="project-name">{project.name}</span>
         {project.description && <span className="project-description">{project.description}</span>}
+        {project.tags && project.tags.length > 0 && (
+          <span className="project-tags">
+            {project.tags.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}
+          </span>
+        )}
       </div>
 
       <span className={`kind-badge badge-${project.kind}`}>{kindLabels[project.kind]}</span>
