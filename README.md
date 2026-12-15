@@ -1,1 +1,82 @@
-# projtree
+# ProjTree
+
+An interactive, expandable map of the Perla project ecosystem.
+
+ProjTree presents projects, products, technologies, tokens and sub-projects as a searchable tree. Its data model separates canonical entities from their positions in the hierarchy, so the same project can appear in multiple branches without duplicating its metadata.
+
+## Features
+
+- Expandable and collapsible hierarchy powered by [React Arborist](https://github.com/brimdata/react-arborist).
+- Search by project name, with matching branches kept visible.
+- Category filters for ecosystems, projects, products, technologies and tokens.
+- Expand/collapse controls exposed in the interface.
+- Optional external links, descriptions and images on project entities.
+- Canonical entity registry separated from the tree and UI components.
+- Shared entities can appear in multiple branches. For example, **PLAS gastoken** is one canonical entity referenced from both PLA token and Plasmium L2.
+- Responsive layout for desktop and mobile.
+- TypeScript strict mode and Vite production build.
+
+## Requirements
+
+- Node.js 20 or newer (recommended).
+- npm.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+Vite prints the local development URL in the terminal.
+
+## Production build
+
+```bash
+npm run typecheck
+npm run build
+npm run preview
+```
+
+The production site is generated in `dist/`.
+
+## Project data
+
+The hierarchy and entity metadata live in `src/data/projects.ts`. UI components should not contain project-specific records.
+
+There are two separate concepts:
+
+1. **Entity**: the canonical project record, keyed by `entityId`. It stores the display name, category and optional metadata such as URL, description, image and tags.
+2. **Placement**: one appearance of an entity in the hierarchy. Each placement has its own unique `id`, an `entityId` pointing to the canonical record, and optional child placements.
+
+To add a project:
+
+1. Add its canonical record to the `entities` registry.
+2. Add a placement to the appropriate parent's `children` array in `projectTree`.
+3. Set `url`, `description` or `image` on the entity when those details are available.
+
+To show one entity in multiple branches, create multiple placements with different placement IDs and the same `entityId`. Do not duplicate the entity record.
+
+### Entity categories
+
+| Category | Purpose |
+| --- | --- |
+| `ecosystem` | A larger ecosystem or umbrella initiative |
+| `project` | A project or initiative |
+| `product` | A product, application or deliverable |
+| `technology` | A framework, language or technical foundation |
+| `token` | A token or gas token |
+
+## Customizing project cards
+
+Project rows are rendered by `ProjectNodeRow` in `src/components/ProjectTree.tsx`. The component currently renders the category icon, name, optional description, category badge and optional external link.
+
+Entity metadata already has optional `image` and `tags` fields, making it possible to add richer cards without changing the underlying hierarchy format.
+
+## Deployment
+
+ProjTree is a static Vite application and can be deployed to any static hosting provider that supports an SPA fallback. Build with `npm run build` and publish `dist/`.
+
+## Roadmap
+
+See [ROADMAP.md](./ROADMAP.md) for planned milestones and completion status.
