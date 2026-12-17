@@ -14,9 +14,9 @@ Status key: **Done** = implemented in the repository; **Planned** = not implemen
 
 ## 2. Ecosystem map
 
-- [x] Add the initial Perla.ink project hierarchy.
+- [x] Add the independent top-level forest: Perla.ink, danimesq.com, Partido Velho and Perla.pink.
 - [x] Represent ecosystems, projects, products, technologies and tokens.
-- [x] Represent PLAS gastoken as one canonical entity with multiple placements.
+- [x] Nest PLA token under Plasmium and represent its PLAS gastoken as one canonical child entity.
 - [ ] Review and enrich the hierarchy as project relationships evolve.
 - [ ] Add verified URLs for projects that have public destinations.
 
