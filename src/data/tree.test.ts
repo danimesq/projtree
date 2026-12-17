@@ -28,15 +28,33 @@ describe("ProjTree project data", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("keeps PLAS gastoken as one entity referenced from two branches", () => {
+  it("keeps PLAS gastoken as one entity nested under PLA token", () => {
     const references = flatten(materializeTree(projectTree, entities))
       .filter((node) => node.entityId === "plas-gastoken");
 
     expect(entities["plas-gastoken"].name).toBe("PLAS gastoken");
-    expect(references).toHaveLength(2);
-    expect(new Set(references.map((node) => node.entityId))).toEqual(
-      new Set(["plas-gastoken"]),
-    );
+    expect(references).toHaveLength(1);
+    expect(references[0].id).toBe("node-plas-gastoken");
+    const plasmium = flatten(materializeTree(projectTree, entities))
+      .find((node) => node.entityId === "plasmium-l2");
+    expect(plasmium?.children?.map((node) => node.entityId)).toEqual(["pla-token"]);
+    expect(plasmium?.children?.[0].children?.map((node) => node.entityId)).toEqual([
+      "plas-gastoken",
+    ]);
+  });
+
+
+  it("keeps the four independent initiatives at the forest root", () => {
+    const roots = materializeTree(projectTree, entities);
+
+    expect(roots.map((node) => node.entityId)).toEqual([
+      "perla-ink",
+      "danimesq-com",
+      "partido-velho",
+      "perla-pink",
+    ]);
+    expect(roots.find((node) => node.entityId === "perla-ink")?.children
+      ?.some((node) => node.entityId === "danimesq-com")).toBe(false);
   });
 
   it("includes all projects from the supplied hierarchy", () => {
