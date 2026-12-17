@@ -1,6 +1,6 @@
 # ProjTree
 
-An interactive, expandable map of the Perla project ecosystem.
+An interactive, expandable map of independent projects and their sub-projects.
 
 ProjTree presents projects, products, technologies, tokens and sub-projects as a searchable tree. Its data model separates canonical entities from their positions in the hierarchy, so the same project can appear in multiple branches without duplicating its metadata.
 
@@ -12,7 +12,7 @@ ProjTree presents projects, products, technologies, tokens and sub-projects as a
 - Expand/collapse controls exposed in the interface.
 - Optional external links, descriptions and images on project entities.
 - Canonical entity registry separated from the tree and UI components.
-- Shared entities can appear in multiple branches. For example, **PLAS gastoken** is one canonical entity referenced from both PLA token and Plasmium L2.
+- The top level is a forest of independent initiatives: **Perla.ink**, **danimesq.com**, **Partido Velho** and **Perla.pink**. **PLA token** is nested under **Plasmium**, with its single **PLAS gastoken** child.
 - Responsive layout for desktop and mobile.
 - TypeScript strict mode, data-model tests and Vite production build.
 
@@ -51,7 +51,7 @@ The production site is generated in `dist/`.
 
 ## Project data
 
-The hierarchy and entity metadata live in `src/data/projects.ts`. UI components should not contain project-specific records.
+The hierarchy and entity metadata live in `src/data/projects.ts`. UI components should not contain project-specific records. The root is intentionally a forest, not a synthetic umbrella project.
 
 There are two separate concepts:
 
