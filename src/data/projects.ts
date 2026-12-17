@@ -8,6 +8,7 @@ import type { ProjectEntity, ProjectNode } from "../types";
  */
 export const entities: Record<string, ProjectEntity> = {
   "perla-ink": { entityId: "perla-ink", name: "Perla.ink", kind: "ecosystem", url: "https://perla.ink" },
+  "perla-pink": { entityId: "perla-pink", name: "Perla.pink", kind: "ecosystem", url: "https://perla.pink" },
   "danimesq-com": { entityId: "danimesq-com", name: "danimesq.com", kind: "ecosystem", url: "https://danimesq.com" },
   "zoca-prb": { entityId: "zoca-prb", name: "Zoca / PRB", kind: "project" },
   "toylife": { entityId: "toylife", name: "ToyLife", kind: "project" },
@@ -57,7 +58,7 @@ export const entities: Record<string, ProjectEntity> = {
   "flo-token": { entityId: "flo-token", name: "FLO token", kind: "token" },
   "witchlink": { entityId: "witchlink", name: "Witchlink", kind: "product" },
   "online": { entityId: "online", name: "Online", kind: "product" },
-  "plas-gastoken": { entityId: "plas-gastoken", name: "PLAS gastoken", kind: "token", description: "Shared entity referenced by PLA token and Plasmium L2." },
+  "plas-gastoken": { entityId: "plas-gastoken", name: "PLAS gastoken", kind: "token", description: "Gas token belonging to PLA token." },
   "plasmmer-wallet": { entityId: "plasmmer-wallet", name: "Plasmmer Wallet", kind: "product" },
   "plasmmer-vault": { entityId: "plasmmer-vault", name: "Plasmmer Vault", kind: "product" },
   "plasmium-reserve": { entityId: "plasmium-reserve", name: "Plasmium Collateralized Reserve", kind: "product" },
@@ -73,126 +74,129 @@ export const entities: Record<string, ProjectEntity> = {
  * multiple branches by using a different node id and the same entityId.
  */
 export const projectTree: ProjectNode[] = [
+  // The top level is intentionally a forest: these four initiatives are peers.
   {
-    id: "root-perla",
+    id: "root-perla-ink",
     entityId: "perla-ink",
     children: [
-      {
-        id: "branch-danimesq",
-        entityId: "danimesq-com",
-        children: [
-          {
-            id: "branch-plasmmer",
-            entityId: "plasmmer",
-            children: [
-              {
-                id: "branch-pannet",
-                entityId: "pannet",
-                children: [
-                  { id: "node-peepr", entityId: "peepr", children: [{ id: "node-powla", entityId: "powla" }] },
-                  { id: "node-frienzy", entityId: "frienzy" },
-                  {
-                    id: "node-shatty",
-                    entityId: "shatty",
-                    children: [
-                      { id: "node-day-token", entityId: "day-token" },
-                      { id: "node-shatty-framework", entityId: "shatty-framework" },
-                      { id: "node-chat-token", entityId: "chat-token" },
-                    ],
-                  },
-                  { id: "node-ogurt", entityId: "ogurt", children: [{ id: "node-orkoin", entityId: "orkoin" }] },
-                  { id: "node-guttye", entityId: "guttye" },
-                  { id: "node-farlenster", entityId: "farlenster" },
-                  { id: "node-revealater", entityId: "revealater" },
-                  { id: "node-bluemirror", entityId: "bluemirror" },
-                  { id: "node-socl-token", entityId: "socl-token" },
-                ],
-              },
-              {
-                id: "branch-gamlr",
-                entityId: "gamlr",
-                children: [
-                  { id: "node-petmal", entityId: "petmal" },
-                  { id: "node-runny-car", entityId: "runny-car" },
-                  { id: "node-songbit-guess", entityId: "songbit-guess" },
-                  { id: "node-game-token", entityId: "game-token" },
-                  { id: "node-gamlr-onchain", entityId: "gamlr-onchain" },
-                ],
-              },
-              {
-                id: "branch-floflis",
-                entityId: "floflis",
-                children: [
-                  { id: "node-floflis-os", entityId: "floflis-os" },
-                  { id: "node-floflis-distros", entityId: "floflis-distros" },
-                  { id: "node-unistore", entityId: "unistore" },
-                  {
-                    id: "node-floflis-tools",
-                    entityId: "floflis-tools",
-                    children: [
-                      { id: "node-witchlink", entityId: "witchlink" },
-                      { id: "node-online", entityId: "online" },
-                    ],
-                  },
-                  { id: "node-flo-token", entityId: "flo-token" },
-                ],
-              },
-              {
-                id: "branch-pla-token",
-                entityId: "pla-token",
-                children: [{ id: "ref-plas-from-pla", entityId: "plas-gastoken" }],
-              },
-              {
-                id: "branch-plasmium",
-                entityId: "plasmium-l2",
-                children: [{ id: "ref-plas-from-plasmium", entityId: "plas-gastoken" }],
-              },
-              {
-                id: "branch-ploney",
-                entityId: "ploney",
-                children: [
-                  { id: "node-plasmmer-wallet", entityId: "plasmmer-wallet" },
-                  { id: "node-plasmmer-vault", entityId: "plasmmer-vault" },
-                  { id: "node-plasmium-reserve", entityId: "plasmium-reserve" },
-                  { id: "node-plasmmer-names", entityId: "plasmmer-names" },
-                ],
-              },
-              {
-                id: "branch-plasmmer-dev",
-                entityId: "plasmmer-dev",
-                children: [
-                  {
-                    id: "node-frameworkjs",
-                    entityId: "frameworkjs",
-                    children: [
-                      { id: "node-fmwk-blogger", entityId: "fmwk-blogger" },
-                      { id: "node-fmwk-tumblr", entityId: "fmwk-tumblr" },
-                      { id: "node-fmwk-hugo", entityId: "fmwk-hugo" },
-                      { id: "node-fmwk-flutter", entityId: "fmwk-flutter" },
-                      { id: "node-fmwk-web3", entityId: "fmwk-web3" },
-                      { id: "node-fmwk-construct", entityId: "fmwk-construct" },
-                    ],
-                  },
-                  { id: "node-pehtml", entityId: "pehtml" },
-                  { id: "node-dml", entityId: "dml" },
-                  { id: "node-web3-updater", entityId: "web3-updater" },
-                ],
-              },
-              { id: "node-plasmmer-accounts", entityId: "plasmmer-accounts" },
-              {
-                id: "branch-plasmmer-software",
-                entityId: "plasmmer-software",
-                children: [{ id: "node-plasmmer-2fa", entityId: "plasmmer-2fa" }],
-              },
-            ],
-          },
-          { id: "node-partido-velho", entityId: "partido-velho" },
-        ],
-      },
       { id: "node-zoca-prb", entityId: "zoca-prb" },
       { id: "node-toylife", entityId: "toylife" },
       { id: "node-pitu-oscar", entityId: "pitu-oscar" },
       { id: "node-pokejourneys", entityId: "pokejourneys" },
     ],
   },
+  {
+    id: "root-danimesq-com",
+    entityId: "danimesq-com",
+    children: [
+      {
+        id: "branch-plasmmer",
+        entityId: "plasmmer",
+        children: [
+          {
+            id: "branch-pannet",
+            entityId: "pannet",
+            children: [
+              { id: "node-peepr", entityId: "peepr", children: [{ id: "node-powla", entityId: "powla" }] },
+              { id: "node-frienzy", entityId: "frienzy" },
+              {
+                id: "node-shatty",
+                entityId: "shatty",
+                children: [
+                  { id: "node-day-token", entityId: "day-token" },
+                  { id: "node-shatty-framework", entityId: "shatty-framework" },
+                  { id: "node-chat-token", entityId: "chat-token" },
+                ],
+              },
+              { id: "node-ogurt", entityId: "ogurt", children: [{ id: "node-orkoin", entityId: "orkoin" }] },
+              { id: "node-guttye", entityId: "guttye" },
+              { id: "node-farlenster", entityId: "farlenster" },
+              { id: "node-revealater", entityId: "revealater" },
+              { id: "node-bluemirror", entityId: "bluemirror" },
+              { id: "node-socl-token", entityId: "socl-token" },
+            ],
+          },
+          {
+            id: "branch-gamlr",
+            entityId: "gamlr",
+            children: [
+              { id: "node-petmal", entityId: "petmal" },
+              { id: "node-runny-car", entityId: "runny-car" },
+              { id: "node-songbit-guess", entityId: "songbit-guess" },
+              { id: "node-game-token", entityId: "game-token" },
+              { id: "node-gamlr-onchain", entityId: "gamlr-onchain" },
+            ],
+          },
+          {
+            id: "branch-floflis",
+            entityId: "floflis",
+            children: [
+              { id: "node-floflis-os", entityId: "floflis-os" },
+              { id: "node-floflis-distros", entityId: "floflis-distros" },
+              { id: "node-unistore", entityId: "unistore" },
+              {
+                id: "node-floflis-tools",
+                entityId: "floflis-tools",
+                children: [
+                  { id: "node-witchlink", entityId: "witchlink" },
+                  { id: "node-online", entityId: "online" },
+                ],
+              },
+              { id: "node-flo-token", entityId: "flo-token" },
+            ],
+          },
+          {
+            id: "branch-plasmium",
+            entityId: "plasmium-l2",
+            children: [
+              {
+                id: "node-pla-token",
+                entityId: "pla-token",
+                children: [{ id: "node-plas-gastoken", entityId: "plas-gastoken" }],
+              },
+            ],
+          },
+          {
+            id: "branch-ploney",
+            entityId: "ploney",
+            children: [
+              { id: "node-plasmmer-wallet", entityId: "plasmmer-wallet" },
+              { id: "node-plasmmer-vault", entityId: "plasmmer-vault" },
+              { id: "node-plasmium-reserve", entityId: "plasmium-reserve" },
+              { id: "node-plasmmer-names", entityId: "plasmmer-names" },
+            ],
+          },
+          {
+            id: "branch-plasmmer-dev",
+            entityId: "plasmmer-dev",
+            children: [
+              {
+                id: "node-frameworkjs",
+                entityId: "frameworkjs",
+                children: [
+                  { id: "node-fmwk-blogger", entityId: "fmwk-blogger" },
+                  { id: "node-fmwk-tumblr", entityId: "fmwk-tumblr" },
+                  { id: "node-fmwk-hugo", entityId: "fmwk-hugo" },
+                  { id: "node-fmwk-flutter", entityId: "fmwk-flutter" },
+                  { id: "node-fmwk-web3", entityId: "fmwk-web3" },
+                  { id: "node-fmwk-construct", entityId: "fmwk-construct" },
+                ],
+              },
+              { id: "node-pehtml", entityId: "pehtml" },
+              { id: "node-dml", entityId: "dml" },
+              { id: "node-web3-updater", entityId: "web3-updater" },
+            ],
+          },
+          { id: "node-plasmmer-accounts", entityId: "plasmmer-accounts" },
+          {
+            id: "branch-plasmmer-software",
+            entityId: "plasmmer-software",
+            children: [{ id: "node-plasmmer-2fa", entityId: "plasmmer-2fa" }],
+          },
+        ],
+      },
+    ],
+  },
+  { id: "root-partido-velho", entityId: "partido-velho" },
+  { id: "root-perla-pink", entityId: "perla-pink" },
 ];
